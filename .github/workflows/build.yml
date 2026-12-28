@@ -9,8 +9,8 @@ on:
         required: true
 
 env:
-  PC_VERSION: "3.2.3"
-  RGBDS_VERSION: "v1.0.0"
+  PC_VERSION: "3.3.0"
+  RGBDS_VERSION: "v1.0.5"
 
 jobs:
   build-polishedcrystal:
@@ -21,11 +21,11 @@ jobs:
         name: "Install build dependencies"
         run: |
           sudo apt-get update
-          sudo apt-get install bison gcc git make libpng-dev -y;
+          sudo apt-get install bison gcc g++ git make libpng-dev -y;
 
       - id: checkout-rgbds
         name: "Checkout gbdev/rgbds"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: rgbds
           ref: ${{ env.RGBDS_VERSION }}
@@ -39,7 +39,7 @@ jobs:
 
       - id: checkout-polishedcrystal
         name: "Checkout Rangi42/polishedcrystal"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Rangi42/polishedcrystal
           path: .
@@ -53,13 +53,13 @@ jobs:
           git checkout ${{ inputs.commit }}
           make -j$(nproc) vc
           mkdir build
-          mv polishedcrystal-${{ env.PC_VERSION }}_vc.gbc build/polishedcrystal-dev-${{ inputs.commit }}.gbc
+          mv polishedcrystal-${{ env.PC_VERSION }}.gbc build/polishedcrystal-dev-${{ inputs.commit }}.gbc
           mv polishedcrystal-${{ env.PC_VERSION }}.patch build/polishedcrystal-dev-${{ inputs.commit }}.patch
-          mv polishedcrystal-${{ env.PC_VERSION }}_vc.sym build/polishedcrystal-dev-${{ inputs.commit }}.sym
+          mv polishedcrystal-${{ env.PC_VERSION }}.sym build/polishedcrystal-dev-${{ inputs.commit }}.sym
       
       - id: upload-polishedcrystal
         name: "Upload polishedcrystal artifacts"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "polishedcrystal"
           retention-days: 1
@@ -74,11 +74,11 @@ jobs:
         name: "Install build dependencies"
         run: |
           sudo apt-get update
-          sudo apt-get install bison gcc git make libpng-dev -y;
+          sudo apt-get install bison gcc g++ git make libpng-dev -y;
 
       - id: checkout-rgbds
         name: "Checkout gbdev/rgbds"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: rgbds
           ref: ${{ env.RGBDS_VERSION }}
@@ -92,7 +92,7 @@ jobs:
 
       - id: checkout-polishedcrystal
         name: "Checkout Rangi42/polishedcrystal"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Rangi42/polishedcrystal
           path: .
@@ -106,13 +106,13 @@ jobs:
           git checkout ${{ inputs.commit }}
           make -j$(nproc) faithful vc
           mkdir build
-          mv polishedcrystal-faithful-${{ env.PC_VERSION }}_vc.gbc build/polishedcrystal-faithful-dev-${{ inputs.commit }}.gbc
+          mv polishedcrystal-faithful-${{ env.PC_VERSION }}.gbc build/polishedcrystal-faithful-dev-${{ inputs.commit }}.gbc
           mv polishedcrystal-faithful-${{ env.PC_VERSION }}.patch build/polishedcrystal-faithful-dev-${{ inputs.commit }}.patch
-          mv polishedcrystal-faithful-${{ env.PC_VERSION }}_vc.sym build/polishedcrystal-faithful-dev-${{ inputs.commit }}.sym
+          mv polishedcrystal-faithful-${{ env.PC_VERSION }}.sym build/polishedcrystal-faithful-dev-${{ inputs.commit }}.sym
 
       - id: upload-polishedcrystal-faithful
         name: "Upload polishedcrystal-faithful artifacts"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "polishedcrystal-faithful"
           retention-days: 1
@@ -127,11 +127,11 @@ jobs:
         name: "Install build dependencies"
         run: |
           sudo apt-get update
-          sudo apt-get install bison gcc git make libpng-dev -y;
+          sudo apt-get install bison gcc g++ git make libpng-dev -y;
 
       - id: checkout-rgbds
         name: "Checkout gbdev/rgbds"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: rgbds
           ref: ${{ env.RGBDS_VERSION }}
@@ -145,7 +145,7 @@ jobs:
 
       - id: checkout-polishedcrystal
         name: "Checkout Rangi42/polishedcrystal"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Rangi42/polishedcrystal
           path: .
@@ -159,13 +159,13 @@ jobs:
           git checkout ${{ inputs.commit }}
           make -j$(nproc) debug vc
           mkdir build
-          mv polishedcrystal-debug-${{ env.PC_VERSION }}_vc.gbc build/polishedcrystal-debug-dev-${{ inputs.commit }}.gbc
+          mv polishedcrystal-debug-${{ env.PC_VERSION }}.gbc build/polishedcrystal-debug-dev-${{ inputs.commit }}.gbc
           mv polishedcrystal-debug-${{ env.PC_VERSION }}.patch build/polishedcrystal-debug-dev-${{ inputs.commit }}.patch
-          mv polishedcrystal-debug-${{ env.PC_VERSION }}_vc.sym build/polishedcrystal-debug-dev-${{ inputs.commit }}.sym
+          mv polishedcrystal-debug-${{ env.PC_VERSION }}.sym build/polishedcrystal-debug-dev-${{ inputs.commit }}.sym
       
       - id: upload-polisheddebug
         name: "Upload polisheddebug artifacts"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "polisheddebug"
           retention-days: 1
@@ -181,11 +181,11 @@ jobs:
         name: "Install build dependencies"
         run: |
           sudo apt-get update
-          sudo apt-get install bison gcc git make libpng-dev -y;
+          sudo apt-get install bison gcc g++ git make libpng-dev -y;
 
       - id: checkout-rgbds
         name: "Checkout gbdev/rgbds"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: rgbds
           ref: ${{ env.RGBDS_VERSION }}
@@ -199,7 +199,7 @@ jobs:
 
       - id: checkout-polishedcrystal
         name: "Checkout Rangi42/polishedcrystal"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Rangi42/polishedcrystal
           path: .
@@ -213,13 +213,13 @@ jobs:
           git checkout ${{ inputs.commit }}
           make -j$(nproc) faithful debug vc
           mkdir build
-          mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}_vc.gbc build/polishedcrystal-faithful-debug-dev-${{ inputs.commit }}.gbc
+          mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}.gbc build/polishedcrystal-faithful-debug-dev-${{ inputs.commit }}.gbc
           mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}.patch build/polishedcrystal-faithful-debug-dev-${{ inputs.commit }}.patch
-          mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}_vc.sym build/polishedcrystal-faithful-debug-dev-${{ inputs.commit }}.sym
+          mv polishedcrystal-faithful-debug-${{ env.PC_VERSION }}.sym build/polishedcrystal-faithful-debug-dev-${{ inputs.commit }}.sym
       
       - id: upload-polisheddebug-faithful
         name: "Upload polisheddebug-faithful artifacts"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "polisheddebug-faithful"
           retention-days: 1
@@ -234,11 +234,11 @@ jobs:
         name: "Install build dependencies"
         run: |
           sudo apt-get update
-          sudo apt-get install bison gcc git make libpng-dev -y;
+          sudo apt-get install bison gcc g++ git make libpng-dev -y;
 
       - id: checkout-rgbds
         name: "Checkout gbdev/rgbds"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: rgbds
           ref: ${{ env.RGBDS_VERSION }}
@@ -252,7 +252,7 @@ jobs:
 
       - id: checkout-polishedcrystal
         name: "Checkout Rangi42/polishedcrystal"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Rangi42/polishedcrystal
           path: .
@@ -270,7 +270,7 @@ jobs:
 
       - id: upload-polishedcrystal-savepatch
         name: "Upload polishedcrystal savepatch"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "polishedcrystal-savepatch"
           retention-days: 1
