@@ -115,35 +115,36 @@ jobs:
   release:
     name: "Publish release"
     runs-on: ubuntu-latest
-    needs: [check-build, build]
+    needs: [check-build, build, update_release]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     steps:
       - id: download-polishedcrystal
         name: "Download polishedcrystal"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "polishedcrystal"
           path: "./build"
       - id: download-polishedcrystal-faithful
         name: "Download polishedcrystal-faithful"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "polishedcrystal-faithful"
           path: "./build"
       - id: download-polisheddebug
         name: "Download polisheddebug"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "polisheddebug"
           path: "./build"
       - id: download-polisheddebug-faithful
         name: "Download polisheddebug-faithful"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "polisheddebug-faithful"
           path: "./build"
       - id: download-polishedcrystal-savepatch
         name: "Download polishedcrystal-savepatch"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "polishedcrystal-savepatch"
           path: "./build"
